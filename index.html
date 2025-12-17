@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="CHOAIB EL HACHIMI" >
+    <link rel="stylesheet" href="style.css">
+    <title>Simulation Génétique d'Épidémie</title>
+</head>
+<body>
+    <div class="header">
+        <h1 id="mainTitle">Simulation d'Épidémie par Algorithmes Génétiques</h1>
+        <p id="subtitle">Comprendre et Optimiser les Stratégies de Contrôle</p>
+    </div>
+
+    <div class="controls-bar">
+        <button class="btn btn-secondary" id="langBtn" onclick="toggleLanguage()">🌐 English</button>
+        <button class="btn btn-secondary" id="themeBtn" onclick="toggleTheme()">🌙 Mode Clair</button>
+    </div>
+
+    <div class="container">
+        <!-- Introduction -->
+        <div class="info-box">
+            <h2 id="introTitle">📚 Qu'est-ce que cette simulation ?</h2>
+            <p id="introPara1">Cette application utilise l'<strong>intelligence artificielle</strong> pour trouver les meilleures stratégies de contrôle d'une épidémie.</p>
+            <p id="introPara2"><strong>Comment ça marche ?</strong></p>
+            <ul id="introList">
+                <li id="introList1"><strong>Modèle SIR</strong> : Simule une population avec des personnes Susceptibles (S), Infectées (I) et Rétablies (R)</li>
+                <li id="introList2"><strong>Algorithme Génétique</strong> : Comme l'évolution naturelle, il teste différentes stratégies et garde les meilleures</li>
+                <li id="introList3"><strong>Stratégies</strong> : Quarantaine, vaccination, distanciation sociale et tests</li>
+                <li id="introList4"><strong>Objectif</strong> : Minimiser le nombre de personnes infectées avec un coût raisonnable</li>
+            </ul>
+        </div>
+
+        <!-- Étapes -->
+        <div class="step-indicator">
+            <div class="step active">
+                <div class="step-number">1</div>
+                <div id="step1Text">Comprendre l'épidémie</div>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <div id="step2Text">Tester manuellement</div>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <div id="step3Text">IA optimise</div>
+            </div>
+        </div>
+
+        <!-- Section 1: Démonstration Visuelle -->
+        <h2 class="section-title" id="demoTitle">🎯 Étape 1: Comprendre la Propagation</h2>
+        
+        <div class="demo-section">
+            <h3 id="visualDemoTitle">👥 Visualisation de la Population</h3>
+            <div class="explanation">
+                <div class="explanation-title" id="explainDemo">💡 Explication:</div>
+                <p id="demoExplain">Chaque cercle représente une personne. Les couleurs changent selon leur état de santé. Regardez comment l'épidémie se propage!</p>
+            </div>
+            
+            <div class="demo-controls">
+                <button class="btn btn-success" onclick="startVisualDemo()" id="startDemoBtn">▶️ Démarrer la Démonstration</button>
+                <button class="btn btn-secondary" onclick="resetVisualDemo()" id="resetDemoBtn">🔄 Réinitialiser</button>
+            </div>
+
+            <div class="visual-demo" id="visualDemo"></div>
+
+            <div class="stats-row">
+                <div class="stat-item">
+                    <span class="stat-value susceptible" id="demoSusceptible">50</span>
+                    <span class="stat-label" id="labelSus">😊 Susceptibles (Sains)</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value infected" id="demoInfected">5</span>
+                    <span class="stat-label" id="labelInf">🤒 Infectés (Malades)</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value recovered" id="demoRecovered">0</span>
+                    <span class="stat-label" id="labelRec">💪 Rétablis (Guéris)</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 2: Test Manuel -->
+        <h2 class="section-title" id="manualTitle">🎮 Étape 2: Testez Vos Propres Stratégies</h2>
+        
+        <div class="card">
+            <h3 id="manualTestTitle">🧪 Simulation Manuelle</h3>
+            <div class="explanation">
+                <div class="explanation-title" id="explainManual">💡 Explication:</div>
+                <p id="manualExplain">Ajustez les curseurs pour appliquer différentes mesures de contrôle. Cliquez sur "Simuler" pour voir l'effet de vos choix!</p>
+            </div>
+
+            <div class="grid">
+                <div>
+                    <div class="param-group">
+                        <label id="quarLabel">🏠 Quarantaine: <span class="param-value" id="manualQuarValue">50%</span></label>
+                        <input type="range" id="manualQuar" min="0" max="100" value="50">
+                        <small id="quarDesc" style="color: var(--text-secondary);">Isole les personnes infectées</small>
+                    </div>
+                    <div class="param-group">
+                        <label id="vaccLabel">💉 Vaccination: <span class="param-value" id="manualVaccValue">50%</span></label>
+                        <input type="range" id="manualVacc" min="0" max="100" value="50">
+                        <small id="vaccDesc" style="color: var(--text-secondary);">Protège la population</small>
+                    </div>
+                </div>
+                <div>
+                    <div class="param-group">
+                        <label id="distLabel">📏 Distanciation: <span class="param-value" id="manualDistValue">50%</span></label>
+                        <input type="range" id="manualDist" min="0" max="100" value="50">
+                        <small id="distDesc" style="color: var(--text-secondary);">Réduit les contacts</small>
+                    </div>
+                    <div class="param-group">
+                        <label id="testLabel">🔬 Tests: <span class="param-value" id="manualTestValue">50%</span></label>
+                        <input type="range" id="manualTest" min="0" max="100" value="50">
+                        <small id="testDesc" style="color: var(--text-secondary);">Détecte les cas rapidement</small>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn btn-primary" onclick="runManualSimulation()" id="simulateBtn">🚀 Lancer la Simulation</button>
+
+            <div id="manualResults" style="display:none; margin-top: 1rem;">
+                <div class="highlight-box">
+                    <h4 id="resultsTitle">📊 Résultats de votre stratégie:</h4>
+                    <div class="stats-row">
+                        <div class="stat-item">
+                            <span class="stat-value" id="totalInfectedManual">0</span>
+                            <span class="stat-label" id="totalInfLabel">Total Infectés</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value" id="durationManual">0</span>
+                            <span class="stat-label" id="daysLabel">Jours</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value" id="scoreManual">0</span>
+                            <span class="stat-label" id="scoreLabel">Score</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="explanation" style="margin-top: 1rem;">
+                    <div class="explanation-title" id="manualCommentTitle">🤖 Analyse IA de Votre Stratégie:</div>
+                    <div id="manualCommentText" style="margin-top: 0.5rem;">
+                        <p id="manualCommentP1"></p>
+                        <p id="manualCommentP2" style="margin-top: 0.5rem;"></p>
+                        <p id="manualCommentP3" style="margin-top: 0.5rem;"></p>
+                    </div>
+                </div>
+                
+                <div class="chart-container">
+                    <div class="chart-title" id="manualChartTitle">📈 Évolution de l'Épidémie au Fil du Temps</div>
+                    <canvas id="manualChart"></canvas>
+                </div>
+                <div class="legend">
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #3b82f6;"></div>
+                        <span id="legSus">Susceptibles</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #ef4444;"></div>
+                        <span id="legInf">Infectés</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #10b981;"></div>
+                        <span id="legRec">Rétablis</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 3: IA Optimisation -->
+        <h2 class="section-title" id="aiTitle">🤖 Étape 3: Laissez l'IA Trouver la Meilleure Solution</h2>
+        
+        <div class="card">
+            <h3 id="aiOptTitle">🧬 Optimisation par Algorithme Génétique</h3>
+            <div class="explanation">
+                <div class="explanation-title" id="explainAI">💡 Comment fonctionne l'IA:</div>
+                <p id="aiExplain1">1️⃣ L'IA crée 30 stratégies aléatoires</p>
+                <p id="aiExplain2">2️⃣ Elle teste chaque stratégie et garde les meilleures</p>
+                <p id="aiExplain3">3️⃣ Elle combine et améliore les bonnes stratégies</p>
+                <p id="aiExplain4">4️⃣ Après 50 générations, elle trouve la solution optimale!</p>
+            </div>
+
+            <div class="grid">
+                <div class="param-group">
+                    <label id="genLabel">🔄 Générations: <span class="param-value" id="generationsValue">50</span></label>
+                    <input type="range" id="generations" min="10" max="100" value="50" step="10">
+                </div>
+                <div class="param-group">
+                    <label id="popSizeLabel">👥 Taille Population: <span class="param-value" id="popSizeValue">30</span></label>
+                    <input type="range" id="popSize" min="10" max="50" value="30" step="5">
+                </div>
+            </div>
+
+            <button class="btn btn-success" onclick="startAIOptimization()" id="startAIBtn">🚀 Démarrer l'Optimisation IA</button>
+            <button class="btn btn-secondary" onclick="stopAIOptimization()" id="stopAIBtn">⏸️ Arrêter</button>
+
+            <div class="progress-container" id="aiProgress" style="display:none;">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="aiProgressBar"></div>
+                </div>
+                <div class="progress-text" id="aiProgressText">Génération 0/50</div>
+            </div>
+
+            <div id="aiResults" style="display:none; margin-top: 1.5rem;">
+                <div class="highlight-box">
+                    <h4 id="bestStratTitle">🏆 Meilleure Stratégie Trouvée par l'IA:</h4>
+                    <div class="strategy-display">
+                        <div class="strategy-item">
+                            <span id="aiQuarLabel">🏠 Quarantaine</span>
+                            <span class="strategy-value" id="aiQuarValue">0%</span>
+                        </div>
+                        <div class="strategy-item">
+                            <span id="aiVaccLabel">💉 Vaccination</span>
+                            <span class="strategy-value" id="aiVaccValue">0%</span>
+                        </div>
+                        <div class="strategy-item">
+                            <span id="aiDistLabel">📏 Distanciation</span>
+                            <span class="strategy-value" id="aiDistValue">0%</span>
+                        </div>
+                        <div class="strategy-item">
+                            <span id="aiTestLabel">🔬 Tests</span>
+                            <span class="strategy-value" id="aiTestValue">0%</span>
+                        </div>
+                    </div>
+                    <div class="stats-row">
+                        <div class="stat-item">
+                            <span class="stat-value" id="totalInfectedAI">0</span>
+                            <span class="stat-label" id="aiTotalInfLabel">Total Infectés</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value" id="aiScore">0</span>
+                            <span class="stat-label" id="aiScoreLabel">Score Final</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="explanation" style="margin-top: 1rem;">
+                    <div class="explanation-title" id="aiExplanationTitle">💡 Explication de la Solution:</div>
+                    <div id="aiExplanationText" style="margin-top: 0.5rem;">
+                        <p id="aiExplainP1"></p>
+                        <p id="aiExplainP2" style="margin-top: 0.5rem;"></p>
+                        <p id="aiExplainP3" style="margin-top: 0.5rem;"></p>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <div class="chart-title" id="aiChartTitle">📊 Évolution de l'Épidémie avec la Meilleure Stratégie</div>
+                    <canvas id="aiChart"></canvas>
+                </div>
+                <div class="chart-container" style="margin-top: 1.5rem;">
+                    <div class="chart-title" id="fitnessChartTitle">📈 Progression du Score de Fitness par Génération</div>
+                    <canvas id="fitnessChart"></canvas>
+                </div>
+                
+                <div class="explanation" style="margin-top: 1rem;">
+                    <div class="explanation-title" id="fitnessExplanationTitle">💡 Comprendre l'Évolution du Fitness:</div>
+                    <div id="fitnessExplanationText" style="margin-top: 0.5rem;">
+                        <p id="fitnessExplainP1"></p>
+                        <p id="fitnessExplainP2" style="margin-top: 0.5rem;"></p>
+                        <p id="fitnessExplainP3" style="margin-top: 0.5rem;"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="footer-content">
+            <h3 id="devTitle">💼 Développeur du Projet</h3>
+            <div class="footer-info">
+                <div class="footer-item">
+                    <span>👤</span>
+                    <span>EL HACHIMI CHOAIB</span>
+                </div>
+                <div class="footer-item">
+                    <span>📧</span>
+                    <span>choaib.elhachimi.6@gmail.com</span>
+                </div>
+                <div class="footer-item">
+                    <span>📱</span>
+                    <span>0661585625</span>
+                </div>
+            </div>
+        </div>
+    </div>
+<script src="script.js"></script>
+</body>
+</html>
